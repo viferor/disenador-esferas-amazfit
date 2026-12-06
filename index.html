@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Diseñador de esferas · Active 3 Premium</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
+<main>
+<section id="vista">
+<div id="reloj"><canvas id="lienzo" width="466" height="466"></canvas></div>
+<p class="ayuda">Arrastra los elementos sobre la esfera para moverlos.</p>
+</section>
+<section id="panel">
+<details open>
+<summary>Fondo</summary>
+<label>Color<input type="color" id="bgColor"></label>
+<label>Imagen<input type="file" id="bgFile" accept="image/*"></label>
+<button id="bgQuitar" type="button">Quitar imagen</button>
+<label>Oscurecer imagen<input type="range" id="bgDim" min="0" max="80"></label>
+<label><input type="checkbox" id="aro"> Aro exterior</label>
+<label>Color del aro<input type="color" id="aroColor"></label>
+<label>Grosor del aro<input type="range" id="aroAncho" min="2" max="40"></label>
+</details>
+<details open>
+<summary>Campos</summary>
+<div id="campos"></div>
+<button id="nuevoTexto" type="button">Añadir texto libre</button>
+</details>
+<details open>
+<summary>Exportar</summary>
+<label>Nombre<input type="text" id="nombre" maxlength="24"></label>
+<label>App ID<input type="number" id="appId"></label>
+<button id="expZip" type="button" class="principal">Descargar proyecto Zeus (.zip)</button>
+<button id="expPng" type="button">Descargar vista previa (.png)</button>
+<button id="reset" type="button">Empezar de cero</button>
+</details>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

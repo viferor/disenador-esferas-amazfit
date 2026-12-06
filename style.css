@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee}
+header{padding:12px 16px;border-bottom:1px solid #2a2a2a;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+header span{color:#888;font-size:13px}
+main{display:flex;flex-wrap:wrap;gap:20px;padding:16px;justify-content:center}
+#vista{flex:1 1 280px;max-width:480px;align-self:flex-start}
+#reloj{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #2b2b2b,0 0 0 12px #444}
+#lienzo{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ayuda{color:#888;font-size:13px;text-align:center}
+#panel{flex:1 1 320px;max-width:520px}
+details{background:#1b1b1b;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+summary{font-weight:600;cursor:pointer;padding:4px 0}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+input[type=text],input[type=number]{background:#262626;color:#eee;border:1px solid #333;border-radius:6px;padding:6px;width:60%}
+input[type=range]{width:55%}
+select{background:#262626;color:#eee;border:1px solid #333;border-radius:6px;padding:8px;width:100%}
+button{background:#2a2a2a;color:#eee;border:1px solid #3a3a3a;border-radius:8px;padding:10px 12px;margin:6px 6px 0 0;font-size:14px;cursor:pointer}
+button.principal{background:#ff6a00;border-color:#ff6a00;color:#000;font-weight:600}
+.campo{border:1px solid #2c2c2c;border-radius:8px;padding:8px 10px;margin:8px 0}
+.campo.sel{border-color:#ff6a00}
+.campo h3{margin:0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.campo .fila{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.campo .fila label{margin:4px 0}
+.campo .fila input[type=text],.campo .fila input[type=number]{width:60%}
+.campo button{padding:4px 8px;margin:0;font-size:12px}
+@media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
+@media(min-width:701px){#vista{position:sticky;top:16px}}
