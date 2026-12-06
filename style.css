@@ -49,5 +49,6 @@ label.rng output{color:#ff6a00;font-weight:600}
 #aodInfo.mal{color:#ff5252}
 @keyframes flash{0%{box-shadow:0 0 0 3px #ff6a00}100%{box-shadow:0 0 0 0 transparent}}
 .campo.flash{animation:flash 1.2s ease-out}
+#undo,#redo{font-size:18px;padding:4px 12px}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
