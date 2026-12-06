@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
@@ -35,6 +35,13 @@
 <button id="bkTodo" type="button">Descargar copia de todo</button>
 <button id="bkUno" type="button">Descargar este proyecto</button>
 <label class="btnfile">Restaurar copia<input type="file" id="bkFile" accept=".json,application/json" hidden></label>
+</details>
+<details open>
+<summary>Exportar</summary>
+<label>Nombre<input type="text" id="nombre" maxlength="24"></label>
+<label>App ID<input type="number" id="appId"></label>
+<button id="expZip" type="button" class="principal">Descargar proyecto Zeus (.zip)</button>
+<button id="expPng" type="button">Descargar vista previa (.png)</button>
 </details>
 <details open>
 <summary>Fondo</summary>
@@ -73,16 +80,9 @@
 <button id="nuevo4" type="button">Añadir 4 arcos del contorno</button>
 <button id="nuevoForma" type="button">Añadir forma (panel, línea, marcas…)</button>
 </details>
-<details open>
-<summary>Exportar</summary>
-<label>Nombre<input type="text" id="nombre" maxlength="24"></label>
-<label>App ID<input type="number" id="appId"></label>
-<button id="expZip" type="button" class="principal">Descargar proyecto Zeus (.zip)</button>
-<button id="expPng" type="button">Descargar vista previa (.png)</button>
-</details>
 </section>
 </main>
 <div id="aviso" role="status"></div>
-<script src="script.js?v=31"></script>
+<script src="script.js?v=32"></script>
 </body>
 </html>
