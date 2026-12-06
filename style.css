@@ -41,5 +41,11 @@ label.rng{flex-direction:column;align-items:stretch;gap:2px}
 label.rng input[type=range]{width:100%;accent-color:#ff6a00;height:28px}
 label.rng output{color:#ff6a00;font-weight:600}
 .campo .fila{grid-template-columns:1fr 1fr;column-gap:14px}
+#modos{display:flex;justify-content:center;gap:6px;margin-top:12px}
+#modos button{margin:0;padding:6px 14px}
+#modos button.on{background:#ff6a00;color:#000;border-color:#ff6a00}
+#aodInfo{text-align:center;font-size:13px;margin:6px 0 0;min-height:1em}
+#aodInfo.bien{color:#7ddc7d}
+#aodInfo.mal{color:#ff5252}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
