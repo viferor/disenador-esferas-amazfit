@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
@@ -26,7 +26,14 @@
 <summary>Fondo</summary>
 <label>Color<input type="color" id="bgColor"></label>
 <label>Imagen<input type="file" id="bgFile" accept="image/*"></label>
+<div id="imgCtl" hidden>
+<label class="destacado"><input type="checkbox" id="imgModo"> Mover y hacer zoom con el dedo</label>
+<label>Zoom<input type="range" id="imgZ" min="20" max="500"></label>
+<label>Giro<input type="range" id="imgR" min="-180" max="180"></label>
+<button id="imgCentro" type="button">Centrar</button>
+<button id="imgReset" type="button">Restablecer</button>
 <button id="bgQuitar" type="button">Quitar imagen</button>
+</div>
 <label>Oscurecer imagen<input type="range" id="bgDim" min="0" max="80"></label>
 <label><input type="checkbox" id="aro"> Aro exterior</label>
 <label>Color del aro<input type="color" id="aroColor"></label>
@@ -47,6 +54,6 @@
 </details>
 </section>
 </main>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
