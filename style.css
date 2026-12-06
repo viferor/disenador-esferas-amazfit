@@ -50,5 +50,21 @@ label.rng output{color:#ff6a00;font-weight:600}
 @keyframes flash{0%{box-shadow:0 0 0 3px #ff6a00}100%{box-shadow:0 0 0 0 transparent}}
 .campo.flash{animation:flash 1.2s ease-out}
 #undo,#redo{font-size:18px;padding:4px 12px}
+#proyActual{font-size:14px;margin:4px 0 8px}
+.sucio{color:#ffb300}
+.ok{color:#7ddc7d}
+#pLista{margin-top:10px}
+.pItem{display:grid;grid-template-columns:56px 1fr;gap:4px 10px;align-items:center;padding:8px;border:1px solid #2c2c2c;border-radius:8px;margin:6px 0}
+.pItem.actual{border-color:#ff6a00}
+.pItem img{width:56px;height:56px;border-radius:50%;background:#000;grid-row:span 2}
+.pTxt strong{display:block;font-size:14px}
+.pTxt small{color:#888;font-size:12px}
+.pBtn{display:flex;flex-wrap:wrap;gap:4px}
+.pBtn button{margin:0;padding:5px 8px;font-size:12px}
+.vacio{color:#888;font-size:13px}
+details h4{margin:14px 0 4px;font-size:14px}
+.btnfile{display:inline-block;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:8px;padding:10px 12px;margin:6px 6px 0 0;font-size:14px;cursor:pointer}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:#ff6a00;color:#000;font-weight:600;padding:10px 16px;border-radius:20px;transition:transform .25s;z-index:10;pointer-events:none}
+#aviso.ver{transform:translateX(-50%) translateY(0)}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}

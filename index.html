@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
@@ -24,6 +24,18 @@
 <p class="ayuda">Toca un campo para seleccionarlo. Arrástralo para moverlo y usa el asa naranja o pellizca con dos dedos para cambiar su tamaño.</p>
 </section>
 <section id="panel">
+<details open>
+<summary>Proyectos</summary>
+<p id="proyActual"></p>
+<button id="pGuardar" type="button" class="principal">Guardar</button>
+<button id="pComo" type="button">Guardar como…</button>
+<button id="pNuevo" type="button">Nuevo</button>
+<div id="pLista"></div>
+<h4>Copias de seguridad</h4>
+<button id="bkTodo" type="button">Descargar copia de todo</button>
+<button id="bkUno" type="button">Descargar este proyecto</button>
+<label class="btnfile">Restaurar copia<input type="file" id="bkFile" accept=".json,application/json" hidden></label>
+</details>
 <details open>
 <summary>Fondo</summary>
 <label>Color<input type="color" id="bgColor"></label>
@@ -53,10 +65,10 @@
 <label>App ID<input type="number" id="appId"></label>
 <button id="expZip" type="button" class="principal">Descargar proyecto Zeus (.zip)</button>
 <button id="expPng" type="button">Descargar vista previa (.png)</button>
-<button id="reset" type="button">Empezar de cero</button>
 </details>
 </section>
 </main>
-<script src="script.js?v=13"></script>
+<div id="aviso" role="status"></div>
+<script src="script.js?v=14"></script>
 </body>
 </html>
