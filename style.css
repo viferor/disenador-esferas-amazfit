@@ -66,5 +66,7 @@ details h4{margin:14px 0 4px;font-size:14px}
 .btnfile{display:inline-block;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:8px;padding:10px 12px;margin:6px 6px 0 0;font-size:14px;cursor:pointer}
 #aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:#ff6a00;color:#000;font-weight:600;padding:10px 16px;border-radius:20px;transition:transform .25s;z-index:10;pointer-events:none}
 #aviso.ver{transform:translateX(-50%) translateY(0)}
+#rapido .soloMed{display:none}
+#rapido.med .soloMed{display:inline-block}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
