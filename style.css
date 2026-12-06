@@ -71,5 +71,8 @@ details h4{margin:14px 0 4px;font-size:14px}
 #guiaCtl[hidden]{display:none}
 .ayuda2{color:#888;font-size:12px;margin:2px 0 6px}
 #vista,#lienzo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#rapido.grp #rTam{display:none}
+#modos{flex-wrap:wrap}
+#varios.on{background:#4fc3f7;color:#000;border-color:#4fc3f7}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}

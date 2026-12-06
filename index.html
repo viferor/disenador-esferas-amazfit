@@ -11,16 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
 <main>
 <section id="vista">
 <div id="reloj"><canvas id="lienzo" width="466" height="466"></canvas></div>
-<div id="modos"><button type="button" id="undo" title="Deshacer" aria-label="Deshacer">↶</button><button type="button" id="vNormal" class="on">Normal</button><button type="button" id="vReposo">Reposo</button><button type="button" id="redo" title="Rehacer" aria-label="Rehacer">↷</button></div>
+<div id="modos"><button type="button" id="undo" title="Deshacer" aria-label="Deshacer">↶</button><button type="button" id="vNormal" class="on">Normal</button><button type="button" id="vReposo">Reposo</button><button type="button" id="varios" title="Seleccionar varios">☐ Varios</button><button type="button" id="redo" title="Rehacer" aria-label="Rehacer">↷</button></div>
 <p id="aodInfo"></p>
-<div id="rapido" hidden><strong id="rNombre"></strong><button type="button" id="rMenos">A−</button><span id="rTam"></span><button type="button" id="rMas">A+</button><input type="color" id="rColor"><button type="button" id="rCentrar">Centrar</button><button type="button" id="rDup">Duplicar</button><button type="button" id="rRotI" class="soloMed">⟲ 15°</button><button type="button" id="rRotD" class="soloMed">⟳ 15°</button><button type="button" id="rForma" class="soloMed">Forma ▸</button><button type="button" id="rQuitar">Quitar</button></div>
+<div id="rapido" hidden><strong id="rNombre"></strong><button type="button" id="rMenos">A−</button><span id="rTam"></span><button type="button" id="rMas">A+</button><input type="color" id="rColor"><button type="button" id="rCentrar">Centrar</button><button type="button" id="rDup">Duplicar</button><button type="button" id="rRotI" class="soloMed">⟲ 15°</button><button type="button" id="rRotD" class="soloMed">⟳ 15°</button><button type="button" id="rForma" class="soloMed">Forma ▸</button><button type="button" id="rAgrupar">Agrupar</button><button type="button" id="rQuitar">Quitar</button></div>
 <p class="ayuda">Toca un campo para seleccionarlo. Arrástralo para moverlo y usa el asa naranja o pellizca con dos dedos para cambiar su tamaño.</p>
 </section>
 <section id="panel">
@@ -83,6 +83,6 @@
 </section>
 </main>
 <div id="aviso" role="status"></div>
-<script src="script.js?v=20"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>
