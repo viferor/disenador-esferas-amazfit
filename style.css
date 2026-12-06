@@ -37,5 +37,9 @@ button:disabled{opacity:.6}
 #imgCtl[hidden]{display:none}
 label.destacado{color:#ff6a00;justify-content:flex-start}
 #lienzo.modoimg{outline:3px dashed #ff6a00;outline-offset:-3px;cursor:move}
+label.rng{flex-direction:column;align-items:stretch;gap:2px}
+label.rng input[type=range]{width:100%;accent-color:#ff6a00;height:28px}
+label.rng output{color:#ff6a00;font-weight:600}
+.campo .fila{grid-template-columns:1fr 1fr;column-gap:14px}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
