@@ -77,3 +77,5 @@ details h4{margin:14px 0 4px;font-size:14px}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
 body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+#real{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}#real[hidden]{display:none}#mini{border-radius:50%;background:#000;box-shadow:0 0 0 3px #2b2b2b;flex:none}#real label{display:flex;flex-direction:column;gap:4px;font-size:12px;max-width:130px}#real small{color:#888;font-size:11px}#modos #vReal.on{background:#333;color:#ff6a00;border-color:#ff6a00}@media(max-width:700px){#vista .ayuda{display:none}}
+@media(max-width:700px){#reloj{width:min(54vw,280px)}#modos{gap:4px;margin-top:8px}#modos button{padding:6px 9px;font-size:14px}#real{margin-top:6px}#real label{max-width:110px}}
