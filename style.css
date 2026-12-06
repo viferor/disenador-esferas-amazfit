@@ -24,5 +24,11 @@ button.principal{background:#ff6a00;border-color:#ff6a00;color:#000;font-weight:
 .campo .fila label{margin:4px 0}
 .campo .fila input[type=text],.campo .fila input[type=number]{width:60%}
 .campo button{padding:4px 8px;margin:0;font-size:12px}
+#rapido{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:14px}
+#rapido[hidden]{display:none}
+#rapido strong{width:100%;text-align:center;font-size:14px;color:#ff6a00}
+#rapido button{margin:0;padding:7px 9px;font-size:13px}
+#rapido span{min-width:30px;text-align:center}
+#rapido input[type=color]{width:40px;height:36px;border:0;background:none;padding:0}
 @media(max-width:700px){#vista{position:sticky;top:0;z-index:1;background:#111;padding:4px 0}#reloj{width:min(62vw,300px);margin:0 auto}}
 @media(min-width:701px){#vista{position:sticky;top:16px}}
