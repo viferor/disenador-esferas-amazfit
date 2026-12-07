@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
@@ -29,7 +29,7 @@
 <p id="proyActual"></p>
 <button id="pGuardar" type="button" class="principal">Guardar</button>
 <button id="pComo" type="button">Guardar como…</button>
-<button id="pNuevo" type="button">Nuevo</button><select id="pPlant"><option value="">Plantillas…</option><option value="tiempo-completo">Tiempo completo</option><option value="deportiva-azul">Deportiva azul</option></select>
+<button id="pNuevo" type="button">Nuevo</button><select id="pPlant"><option value="">Plantillas…</option><option value="tiempo-completo">Tiempo completo</option><option value="deportiva-azul">Deportiva azul</option><option value="entreno-completo">Entreno completo</option></select>
 <div id="pLista"></div>
 <h4>Copias de seguridad</h4>
 <button id="bkTodo" type="button">Descargar copia de todo</button>
@@ -38,6 +38,8 @@
 </details>
 <details open>
 <summary>Exportar</summary>
+<label>Tipo de proyecto<select id="modo"><option value="esfera">Esfera</option><option value="entreno">Página de entreno (extensión)</option></select></label>
+<p id="entInfo" class="ayuda2" hidden>La página de entreno se añade al modo Correr del reloj. Los datos salen del propio entreno (pulso del Helio Strap incluido) y la carrera se guarda en Zepp/Strava. Fondo, formas, etiquetas y textos libres se pintan como imagen.</p>
 <label>Nombre<input type="text" id="nombre" maxlength="24"></label>
 <label>App ID<input type="number" id="appId"></label>
 <button id="expZip" type="button" class="principal">Descargar proyecto Zeus (.zip)</button>
@@ -83,6 +85,6 @@
 </section>
 </main>
 <div id="aviso" role="status"></div>
-<script src="script.js?v=37"></script>
+<script src="script.js?v=38"></script>
 </body>
 </html>
