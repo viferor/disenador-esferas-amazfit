@@ -81,3 +81,4 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input,
 @media(max-width:700px){#reloj{width:min(54vw,280px)}#modos{gap:4px;margin-top:8px}#modos button{padding:6px 9px;font-size:14px}#real{margin-top:6px}#real label{max-width:110px}}
 #real .rn{display:flex;align-items:center;gap:3px}#real .rn button{margin:0;padding:4px 9px}#real .rn input{width:56px;padding:4px;text-align:center}#real .rn b{font-weight:400;color:#888}#realG{margin:0;padding:5px 8px;font-size:12px}#realG:disabled{opacity:.45}#real label{max-width:150px}
 #campos select.editar{border-color:#ff6a00}
+.pm{display:flex;align-items:center;gap:6px}.pm input[type=range]{flex:1;min-width:0}.pm .pmB{margin:0;padding:2px 0;width:34px;height:30px;font-size:18px;line-height:1;flex:none}.pm .pmB[data-d="-1"]{order:-1}
