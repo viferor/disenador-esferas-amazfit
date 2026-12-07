@@ -11,16 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron&family=Bebas+Neue&family=Oswald&family=Teko&family=Rajdhani&family=Roboto+Mono&family=Share+Tech+Mono&family=Audiowide&family=Righteous&family=Bungee&family=Black+Ops+One&family=Monoton&family=Press+Start+2P&family=Pacifico&family=Lobster&display=swap">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <header><h1>Diseñador de esferas</h1><span>Amazfit Active 3 Premium · 466×466</span></header>
 <main>
 <section id="vista">
 <div id="reloj"><canvas id="lienzo" width="466" height="466"></canvas></div>
-<div id="modos"><button type="button" id="undo" title="Deshacer" aria-label="Deshacer">↶</button><button type="button" id="vNormal" class="on">Normal</button><button type="button" id="vReposo">Reposo</button><button type="button" id="varios" title="Seleccionar varios">☐ Varios</button><button type="button" id="vReal" title="Vista a tamaño real">Real</button><button type="button" id="redo" title="Rehacer" aria-label="Rehacer">↷</button></div>
+<div id="modos"><button type="button" id="undo" title="Deshacer" aria-label="Deshacer">↶</button><button type="button" id="vNormal" class="on">Normal</button><button type="button" id="vReposo">Reposo</button><button type="button" id="varios" title="Seleccionar varios">☐ Varios</button><button type="button" id="rejB" title="Rejilla">▦ Rejilla</button><select id="rejP" hidden><option value="5">5 px</option><option value="10">10 px</option><option value="15">15 px</option><option value="20">20 px</option><option value="30">30 px</option></select><button type="button" id="vReal" title="Vista a tamaño real">Real</button><button type="button" id="redo" title="Rehacer" aria-label="Rehacer">↷</button></div>
 <p id="aodInfo"></p><div id="real"><canvas id="mini" width="210" height="210"></canvas><label>Tamaño real<input type="range" id="realK" min="60" max="150" step="0.1"><span class="rn"><button type="button" id="realM">−</button><input type="number" id="realN" min="60" max="150" step="0.1" inputmode="decimal"><b>%</b><button type="button" id="realP">+</button></span><button type="button" id="realG">Guardar valor</button><small>Ajusta hasta que mida 33,5 mm con una regla</small></label></div>
-<div id="rapido" hidden><strong id="rNombre"></strong><button type="button" id="rMenos">A−</button><span id="rTam"></span><button type="button" id="rMas">A+</button><input type="color" id="rColor"><button type="button" id="rCentrar">Centrar</button><button type="button" id="rDup">Duplicar</button><button type="button" id="rRotI" class="soloMed">⟲ 15°</button><button type="button" id="rRotD" class="soloMed">⟳ 15°</button><button type="button" id="rForma" class="soloMed">Forma ▸</button><button type="button" id="rAgrupar">Agrupar</button><button type="button" id="rQuitar">Quitar</button></div>
+<div id="rapido" hidden><strong id="rNombre"></strong><button type="button" id="rMenos">A−</button><span id="rTam"></span><button type="button" id="rMas">A+</button><input type="color" id="rColor"><button type="button" id="rCentrar">Centrar</button><button type="button" id="rRej">Ajustar a rejilla</button><button type="button" id="rDup">Duplicar</button><button type="button" id="rRotI" class="soloMed">⟲ 15°</button><button type="button" id="rRotD" class="soloMed">⟳ 15°</button><button type="button" id="rForma" class="soloMed">Forma ▸</button><button type="button" id="rAgrupar">Agrupar</button><button type="button" id="rQuitar">Quitar</button></div>
 <p class="ayuda">Toca un campo para seleccionarlo. Arrástralo para moverlo y usa el asa naranja o pellizca con dos dedos para cambiar su tamaño.</p>
 </section>
 <section id="panel">
@@ -83,6 +83,6 @@
 </section>
 </main>
 <div id="aviso" role="status"></div>
-<script src="script.js?v=34"></script>
+<script src="script.js?v=35"></script>
 </body>
 </html>
