@@ -1,0 +1,59 @@
+name: Instalar en el reloj
+on:
+  push:
+    branches: [main]
+    paths: ['instalar/**.zip']
+  workflow_dispatch:
+    inputs:
+      zip:
+        description: 'Ruta del .zip en el repo (vacío = todos los de instalar/)'
+        required: false
+      reloj:
+        description: 'Reloj'
+        default: 'Amazfit Active 3 Premium'
+permissions:
+  contents: write
+concurrency:
+  group: instalar
+  cancel-in-progress: false
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g @zeppos/zeus-cli
+      - name: Sesión Zepp
+        env:
+          S: ${{ secrets.ZEPP_SESION }}
+        run: node .github/zeus/sesion.js
+      - name: Elegir zips
+        env:
+          ZIP: ${{ inputs.zip }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mkdir -p /tmp/qr
+          if [ -n "${ZIP:-}" ]; then echo "$ZIP"
+          elif [ "${{ github.event_name }}" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'instalar/*.zip'
+          else ls instalar/*.zip 2>/dev/null; fi > /tmp/qr/zips
+          cat /tmp/qr/zips
+          test -s /tmp/qr/zips
+      - name: zeus preview
+        env:
+          RELOJ: ${{ inputs.reloj || 'Amazfit Active 3 Premium' }}
+        run: .github/zeus/qr.sh
+      - name: Publicar QR
+        run: .github/zeus/publicar.sh
+      - name: Quitar zips procesados
+        if: success()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git pull -q --rebase origin main
+          xargs -r git rm -q --ignore-unmatch < /tmp/qr/zips
+          git diff --cached --quiet || { git commit -qm "Quitar zips ya instalados"; git push -q origin HEAD:main; }
