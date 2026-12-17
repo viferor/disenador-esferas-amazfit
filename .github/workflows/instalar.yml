@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm i -g @zeppos/zeus-cli
@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p /tmp/qr
           if [ -n "${ZIP:-}" ]; then echo "$ZIP"
-          elif [ "${{ github.event_name }}" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'instalar/*.zip'
+          elif [ "${{ github.event_name }}" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then git -c core.quotePath=false diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'instalar/*.zip'
           else ls instalar/*.zip 2>/dev/null; fi > /tmp/qr/zips
           cat /tmp/qr/zips
           test -s /tmp/qr/zips
@@ -55,5 +55,5 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git pull -q --rebase origin main
-          xargs -r git rm -q --ignore-unmatch < /tmp/qr/zips
+          xargs -r -d '\n' git rm -q --ignore-unmatch < /tmp/qr/zips
           git diff --cached --quiet || { git commit -qm "Quitar zips ya instalados"; git push -q origin HEAD:main; }
