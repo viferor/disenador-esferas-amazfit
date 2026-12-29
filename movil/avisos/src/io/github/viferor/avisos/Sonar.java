@@ -95,6 +95,7 @@ stopSelf();
 Pantalla.refresca();
 }
 static void silencio(){if(yo!=null)yo.calla();}
+static void pausa(Context c){Agenda.espera(c);if(yo!=null)yo.acaba(false);}
 static void fin(Context c){
 if(yo!=null)yo.acaba(true);
 c.getSystemService(NotificationManager.class).cancel(ID);

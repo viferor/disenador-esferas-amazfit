@@ -13,6 +13,7 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.CalendarContract;
+import android.text.Html;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -92,12 +93,29 @@ Set<Integer> m=new HashSet<>(rec.get(id));
 if(reloj||m.isEmpty())m.add(0);
 for(int x:m){
 long a=b-x*MIN;
-if(a>=desde&&a<=hasta)mete(l,ya,new Aviso(t==null||t.trim().isEmpty()?"Aviso":t.trim(),q.isNull(3)?"":q.getString(3),b,a));
+if(a<desde||a>hasta)continue;
+Aviso n=new Aviso(t==null||t.trim().isEmpty()?"Aviso":t.trim(),q.isNull(3)?"":q.getString(3),b,a);
+if(reloj)n.d=nota(d);
+mete(l,ya,n);
 }
 }
 }catch(Exception e){fallo=true;Log.e("Avisos","lee",e);}
 l.sort((x,y)->Long.compare(x.a,y.a));
 return l;
+}
+static String nota(String d){
+if(d.matches("(?is).*<(br|a |p|html-blob|span|div)\\b.*"))d=Html.fromHtml(d,Html.FROM_HTML_MODE_COMPACT).toString();
+int i=d.indexOf(MARCA);
+if(i<0)return "";
+d=d.substring(i+MARCA.length());
+String f=". Se actualiza solo.";
+return (d.startsWith(f)?d.substring(f.length()):d).trim();
+}
+static synchronized void espera(Context c){
+List<Aviso> l=activos(c);
+for(Aviso x:l)if(!x.z)x.n=System.currentTimeMillis()+INSISTE;
+guarda(c,l);
+programa(c);
 }
 private static void mete(List<Aviso> l,Set<String> ya,Aviso x){if(ya.add(x.k()))l.add(x);}
 private static List<Integer> recordatorios(Context c,long id){

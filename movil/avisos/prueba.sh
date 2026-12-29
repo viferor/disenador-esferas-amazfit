@@ -35,6 +35,22 @@ toca 'Ver 5 fechas'; sleep 18; foto 3-abierto
 ve | grep -q 'Ocultar fechas' && echo "BIEN se despliega y sigue abierto" || { echo "MAL se despliega"; mal=1; }
 toca 'Ocultar fechas'; sleep 1
 ve | grep -q 'Ver 5 fechas' && echo "BIEN se pliega" || { echo "MAL se pliega"; mal=1; }
+elif [ "${1:-}" = nota ]; then
+N=$(ahora)
+evento 'Cita médica' $((N+40000)) "$M
+
+Llevar el volante
+https://example.com/cita
+Planta 2"
+sleep 5; ini; adb shell locksettings set-pin 1234; adb shell input keyevent HOME; adb shell input keyevent SLEEP
+sleep 45; hay "salta bloqueado con PIN"; foto 3-nota
+ve | grep -q 'Llevar el volante' && echo "BIEN enseña la nota" || { echo "MAL enseña la nota"; mal=1; }
+ve | grep -q 'Creado por' && { echo "MAL enseña la marca"; mal=1; } || echo "BIEN no enseña la marca"
+toca 'Llevar el volante'; sleep 4; foto 4-pin
+adb shell input text 1234; adb shell input keyevent ENTER; sleep 12
+nohay "abre el enlace y no lo interrumpe"; arriba; foto 5-enlace
+sleep 300; hay "vuelve a los 5 min"
+T=1300 mantener; nohay "se quita"
 elif [ "${1:-}" != reinicio ]; then
 N=$(ahora)
 adb shell input keyevent HOME
