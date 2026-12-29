@@ -1,8 +1,8 @@
 # QR para instalar en el reloj
 
-Zepp > Perfil > reloj > Modo desarrollador > + > Scan. Caduca: 2027-01-05 15:03 UTC.
+Zepp > Perfil > reloj > Modo desarrollador > + > Scan. Caduca: 2027-01-05 16:19 UTC.
 
-## podcasts (ejecución 31)
+## recordatorios (ejecución 32)
 
-![QR](img/31-podcasts.png)
+![QR](img/32-recordatorios.png)
 
