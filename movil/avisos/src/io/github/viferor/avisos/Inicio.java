@@ -13,17 +13,24 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 public class Inicio extends Activity{
 private final Handler h=new Handler(Looper.getMainLooper());
 private LinearLayout v;
 private int faltan;
+private final Set<String> abiertos=new HashSet<>();
 @Override protected void onCreate(Bundle b){
 super.onCreate(b);
 Sonar.canal(this);
@@ -77,13 +84,35 @@ c.addView(Ui.texto(this,"Apagado: solo los recordatorios que creas en el reloj. 
 v.addView(c,Ui.ancho(this,20));
 v.addView(Ui.texto(this,"Próximos avisos",20,Ui.BLANCO,true),Ui.ancho(this,24));
 if(l.isEmpty())v.addView(Ui.texto(this,!Agenda.permiso(this)?"Primero da permiso para leer el calendario.":"No hay ninguno en los próximos 30 días. Si creaste uno en el reloj, abre allí Recordatorios con el móvil cerca y espera unos minutos a que se sincronice Google Calendar.",15,Ui.GRIS,false),Ui.ancho(this,8));
-for(Aviso x:l.subList(0,Math.min(30,l.size()))){
+Map<String,List<Aviso>> g=new LinkedHashMap<>();
+for(Aviso x:l)g.computeIfAbsent(x.t,k->new ArrayList<>()).add(x);
+for(List<Aviso> q:g.values())v.addView(grupo(q),Ui.ancho(this,8));
+h.postDelayed(this::refresca,15000);
+}
+private String linea(Aviso x){return Ui.cuando(this,x.a)+(x.a<x.c?" · "+Ui.dura((x.c-x.a)/60000)+" antes":"");}
+private LinearLayout grupo(List<Aviso> q){
+Aviso x=q.get(0);
 LinearLayout f=Ui.carta(this);
 f.addView(Ui.texto(this,x.t,17,Ui.BLANCO,true));
-f.addView(Ui.texto(this,Ui.cuando(this,x.a)+(x.a<x.c?" · "+Ui.dura((x.c-x.a)/60000)+" antes":""),15,Ui.GRIS,false));
-v.addView(f,Ui.ancho(this,8));
-}
-h.postDelayed(this::refresca,15000);
+f.addView(Ui.texto(this,linea(x),15,Ui.GRIS,false),Ui.ancho(this,2));
+int n=q.size()-1;
+if(n==0)return f;
+TextView m=Ui.texto(this,"",15,Ui.ACENTO,false);
+f.addView(m,Ui.ancho(this,8));
+StringBuilder b=new StringBuilder();
+for(Aviso y:q.subList(1,Math.min(61,q.size())))b.append(b.length()>0?"\n":"").append(linea(y));
+if(n>60)b.append("\ny ").append(n-60).append(" más");
+TextView d=Ui.texto(this,b.toString(),15,Ui.GRIS,false);
+d.setLineSpacing(Ui.dp(this,6),1);
+f.addView(d,Ui.ancho(this,8));
+Runnable r=()->{
+boolean o=abiertos.contains(x.t);
+d.setVisibility(o?View.VISIBLE:View.GONE);
+m.setText(o?"▴ Ocultar fechas":n==1?"▾ Ver 1 fecha más":"▾ Ver "+n+" fechas más");
+};
+r.run();
+f.setOnClickListener(y->{if(!abiertos.remove(x.t))abiertos.add(x.t);r.run();});
+return f;
 }
 private void fila(LinearLayout a,String t,String d,String b,Runnable r){
 faltan++;

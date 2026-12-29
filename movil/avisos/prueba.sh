@@ -11,6 +11,8 @@ ini(){ adb shell am start -W -n $P/.Inicio >/dev/null; sleep 4; }
 evento(){ adb shell "content insert --uri content://com.android.calendar/events --bind calendar_id:i:$CAL --bind title:s:'$1' --bind dtstart:l:$2 --bind dtend:l:$(($2+600000)) --bind eventTimezone:s:UTC --bind description:s:'$3'"; }
 ahora(){ echo $(($(adb shell date +%s)*1000)); }
 mantener(){ read W H < <(adb shell wm size | tail -1 | sed 's/.*: //;s/x/ /'); adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep 'Quitar aviso' | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tr '[],' '   '); set -- $B; X=$((($1+$3)/2)); Y=$((($2+$4)/2)); adb shell input swipe $X $Y $X $Y $T; sleep 2; }
+toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | tr '[],' '   '); adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
+ve(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml; }
 adb install -r sal/avisos-debug.apk
 ini; foto 1-inicio
 adb shell pm grant $P android.permission.READ_CALENDAR
@@ -23,7 +25,17 @@ adb shell content insert --uri "'content://com.android.calendar/calendars?caller
 CAL=$(adb shell content query --uri content://com.android.calendar/calendars --projection _id | grep -oE '_id=[0-9]+' | tail -1 | cut -d= -f2); echo cal $CAL
 ini
 M='Creado por Recordatorios del reloj. Se actualiza solo.'
-if [ "${1:-}" != reinicio ]; then
+if [ "${1:-}" = lista ]; then
+N=$(ahora)
+for i in 1 2 3 4 5 6; do evento 'Beber agua' $((N+i*3600000)) "$M"; done
+evento 'Llamar al dentista' $((N+86400000)) "$M"
+sleep 5; ini; foto 2-lista
+[ "$(ve | grep -o 'text="Beber agua"' | wc -l)" = 1 ] && echo "BIEN sale una vez" || { echo "MAL sale una vez"; mal=1; }
+toca 'Ver 5 fechas'; sleep 18; foto 3-abierto
+ve | grep -q 'Ocultar fechas' && echo "BIEN se despliega y sigue abierto" || { echo "MAL se despliega"; mal=1; }
+toca 'Ocultar fechas'; sleep 1
+ve | grep -q 'Ver 5 fechas' && echo "BIEN se pliega" || { echo "MAL se pliega"; mal=1; }
+elif [ "${1:-}" != reinicio ]; then
 N=$(ahora)
 adb shell input keyevent HOME
 evento 'Tomar la pastilla' $((N+75000)) "$M"
@@ -47,7 +59,6 @@ N=$(ahora); evento 'Usando el móvil' $((N+30000)) "$M"
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 40; hay "salta usando otra app"; foto 4-usando
 T=1300 mantener; nohay "se quita otra vez"
 else
-toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | tr '[],' '   '); adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
 toca 'Probar en 10'; adb shell input keyevent SLEEP; sleep 16; hay "botón de prueba"
 toca 'Recordar en 10'; sleep 2; nohay "aplazar lo aparta"
 adb logcat -d -s Avisos | tail -2
