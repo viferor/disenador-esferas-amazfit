@@ -25,6 +25,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 class Agenda{
 static final String MARCA="Creado por Recordatorios del reloj";
+static boolean fallo;
 static final long MIN=60000,HORA=60*MIN,DIA=24*HORA,INSISTE=5*MIN,LUEGO=10*MIN;
 static SharedPreferences p(Context c){return c.getSharedPreferences("avisos",0);}
 static boolean permiso(Context c){return c.checkSelfPermission(Manifest.permission.READ_CALENDAR)==PackageManager.PERMISSION_GRANTED;}
@@ -67,6 +68,7 @@ guarda(c,l);
 programa(c);
 }
 static synchronized List<Aviso> lee(Context c,long desde,long hasta){
+fallo=false;
 List<Aviso> l=new ArrayList<>();
 Set<String> ya=new HashSet<>();
 long pr=p(c).getLong("prueba",0);
@@ -79,7 +81,8 @@ String[] col={"event_id","begin","title","eventLocation","description","selfAtte
 String donde="allDay=0"+(todos(c)?"":" AND description LIKE '%"+MARCA+"%'");
 Map<Long,List<Integer>> rec=new HashMap<>();
 try(Cursor q=c.getContentResolver().query(u.build(),col,donde,null,"begin ASC")){
-while(q!=null&&q.moveToNext()){
+if(q==null)throw new IllegalStateException("sin calendario");
+while(q.moveToNext()){
 if(q.getInt(5)==CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED||q.getInt(6)==CalendarContract.Events.STATUS_CANCELED&&!q.isNull(6))continue;
 long id=q.getLong(0),b=q.getLong(1);
 if(!rec.containsKey(id))rec.put(id,recordatorios(c,id));
@@ -92,7 +95,7 @@ long a=b-x*MIN;
 if(a>=desde&&a<=hasta)mete(l,ya,new Aviso(t==null||t.trim().isEmpty()?"Aviso":t.trim(),q.isNull(3)?"":q.getString(3),b,a));
 }
 }
-}catch(Exception e){Log.e("Avisos","lee",e);}
+}catch(Exception e){fallo=true;Log.e("Avisos","lee",e);}
 l.sort((x,y)->Long.compare(x.a,y.a));
 return l;
 }
@@ -130,11 +133,19 @@ for(Aviso x:l)if(x.n<=t+2000||x.n>t+LUEGO+MIN){x.n=t+INSISTE;x.z=false;x.v++;s=t
 if(s)guarda(c,l);
 return s;
 }
-static synchronized void programa(Context c){
+static void programa(Context c){programa(c,Long.MAX_VALUE);}
+static synchronized void programa(Context c,long tope){
 long t=System.currentTimeMillis(),s=Long.MAX_VALUE;
 for(Aviso x:activos(c))s=Math.min(s,x.n>t+LUEGO+MIN?t:x.n);
 List<Aviso> l=pendientes(c,t,t+30*DIA);
 if(!l.isEmpty())s=Math.min(s,l.get(0).a);
+if(fallo){
+long g=p(c).getLong("proximo",0);
+if(g>t)s=Math.min(s,g);
+s=Math.min(s,t+MIN);
+}else p(c).edit().putLong("proximo",s==Long.MAX_VALUE?0:s).commit();
+Log.i("Avisos","programa: "+l.size()+" pendientes, siguiente en "+(s==Long.MAX_VALUE?-1:(s-t)/1000)+" s"+(fallo?", lectura fallida":""));
+s=Math.min(s,tope);
 AlarmManager m=c.getSystemService(AlarmManager.class);
 PendingIntent i=PendingIntent.getBroadcast(c,1,new Intent(c,Alarma.class).addFlags(Intent.FLAG_RECEIVER_FOREGROUND),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
 if(s==Long.MAX_VALUE)m.cancel(i);

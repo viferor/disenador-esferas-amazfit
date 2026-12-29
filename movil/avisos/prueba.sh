@@ -22,6 +22,7 @@ adb shell content insert --uri "'content://com.android.calendar/calendars?caller
 CAL=$(adb shell content query --uri content://com.android.calendar/calendars --projection _id | grep -oE '_id=[0-9]+' | tail -1 | cut -d= -f2); echo cal $CAL
 ini
 M='Creado por Recordatorios del reloj. Se actualiza solo.'
+if [ "${1:-}" != reinicio ]; then
 N=$(ahora)
 adb shell input keyevent HOME
 evento 'Tomar la pastilla' $((N+75000)) "$M"
@@ -44,11 +45,20 @@ adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*$P"
 N=$(ahora); evento 'Usando el móvil' $((N+30000)) "$M"
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 40; hay "salta usando otra app"; foto 4-usando
 T=1300 mantener; nohay "se quita otra vez"
+else
+toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | tr '[],' '   '); adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
+toca 'Probar en 10'; adb shell input keyevent SLEEP; sleep 16; hay "botón de prueba"
+toca 'Recordar en 10'; sleep 2; nohay "aplazar lo aparta"
+adb logcat -d -s Avisos | tail -2
 N=$(ahora); evento 'Tras reiniciar' $((N+240000)) "$M"; sleep 12
 adb reboot; adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed)" = 1 ]; do sleep 3; done
 while [ $(ahora) -lt $((N+255000)) ]; do sleep 3; done
 hay "salta tras reiniciar sin abrir la app"; foto 5-reinicio
 adb shell input keyevent HOME
+if [ $mal = 1 ]; then adb shell content query --uri content://com.android.calendar/events --projection title:dtstart; adb shell dumpsys alarm | grep -B1 -A5 "$P" | head -30; adb shell appops get $P SYSTEM_ALERT_WINDOW; adb shell dumpsys notification | grep -A4 "NotificationRecord.*$P" | head; date +%s; fi
+adb logcat -d -s Avisos | tail -20
+fi
 adb logcat -d -s Avisos AndroidRuntime ActivityTaskManager:W | tail -40
+for f in $O/*.png; do convert $f -resize 25% -strip -colors 64 png8:/tmp/f.png; echo "FOTO $(basename $f) $(base64 -w0 /tmp/f.png)"; done
 echo "RESULTADO $mal"
 exit $mal
