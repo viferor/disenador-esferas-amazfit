@@ -26,7 +26,7 @@ yo=this;
 if(android.os.Build.VERSION.SDK_INT<27)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED|WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
 LinearLayout v=Ui.columna(this);
 v.setGravity(Gravity.CENTER_HORIZONTAL);
-v.setPadding(Ui.dp(this,24),Ui.dp(this,40),Ui.dp(this,24),Ui.dp(this,32));
+v.setPadding(Ui.dp(this,24),Ui.dp(this,96),Ui.dp(this,24),Ui.dp(this,32));
 hora=Ui.texto(this,"",64,Color.WHITE,false);
 hora.setGravity(Gravity.CENTER);
 v.addView(hora,Ui.ancho(this,0));
