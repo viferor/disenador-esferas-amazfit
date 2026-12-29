@@ -1,0 +1,65 @@
+#!/bin/bash
+set -uo pipefail
+cd "$(dirname "$0")"
+P=io.github.viferor.avisos; O=sal/prueba; mkdir -p $O; mal=0
+foto(){ adb exec-out screencap -p > $O/$1.png; }
+arriba(){ adb shell dumpsys activity activities | grep -E 'mResumedActivity|ResumedActivity:' | head -3; }
+hay(){ if arriba | grep -q "$P/.Pantalla"; then echo "BIEN $1"; else echo "MAL $1"; arriba; mal=1; fi; }
+nohay(){ if arriba | grep -q "$P/.Pantalla"; then echo "MAL $1"; mal=1; else echo "BIEN $1"; fi; }
+sue(){ adb shell dumpsys audio | grep -E "usage=USAGE_ALARM" | grep -c 'state:started'; }
+ini(){ adb shell am start -W -n $P/.Inicio >/dev/null; sleep 4; }
+evento(){ adb shell "content insert --uri content://com.android.calendar/events --bind calendar_id:i:$CAL --bind title:s:'$1' --bind dtstart:l:$2 --bind dtend:l:$(($2+600000)) --bind eventTimezone:s:UTC --bind description:s:'$3'"; }
+ahora(){ echo $(($(adb shell date +%s)*1000)); }
+mantener(){ read W H < <(adb shell wm size | tail -1 | sed 's/.*: //;s/x/ /'); adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep 'Quitar aviso' | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tr '[],' '   '); set -- $B; X=$((($1+$3)/2)); Y=$((($2+$4)/2)); adb shell input swipe $X $Y $X $Y $T; sleep 2; }
+adb install -r sal/avisos-debug.apk
+ini; foto 1-inicio
+adb shell pm grant $P android.permission.READ_CALENDAR
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell appops write-settings
+adb shell dumpsys deviceidle whitelist +$P >/dev/null
+adb shell cmd notification allow_dnd $P
+adb shell content insert --uri "'content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=p&account_type=LOCAL'" --bind account_name:s:p --bind account_type:s:LOCAL --bind name:s:p --bind calendar_displayName:s:p --bind calendar_access_level:i:700 --bind ownerAccount:s:p --bind visible:i:1 --bind sync_events:i:1 --bind calendar_timezone:s:UTC
+CAL=$(adb shell content query --uri content://com.android.calendar/calendars --projection _id | grep -oE '_id=[0-9]+' | tail -1 | cut -d= -f2); echo cal $CAL
+ini
+M='Creado por Recordatorios del reloj. Se actualiza solo.'
+if [ "${1:-}" != reinicio ]; then
+N=$(ahora)
+adb shell input keyevent HOME
+evento 'Tomar la pastilla' $((N+75000)) "$M"
+evento 'Evento ajeno' $((N+45000)) 'otra cosa'
+evento 'Llamar al dentista' $((N+86400000)) "$M"
+sleep 15
+adb shell dumpsys alarm | grep -A3 "$P" | head -12
+ini; foto 2-lista
+adb shell cmd notification set_dnd priority
+adb shell input keyevent HOME; adb shell input keyevent SLEEP
+sleep 35; nohay "evento ajeno no salta"
+sleep 25; hay "salta con pantalla apagada y No molestar"
+adb shell dumpsys power | grep -E 'mWakefulness='; echo "sonando: $(sue)"; foto 3-aviso
+adb shell input keyevent BACK; sleep 2; hay "sigue tras Atrás"
+adb shell wm dismiss-keyguard; adb shell input keyevent HOME; sleep 9; hay "vuelve tras Inicio"
+T=100 mantener; hay "un toque corto no lo quita"
+sleep 330; hay "sigue a los 5 min"; echo "sonando: $(sue)"
+T=1300 mantener; nohay "se quita al mantener"; echo "sonando: $(sue)"
+adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*$P"
+N=$(ahora); evento 'Usando el móvil' $((N+30000)) "$M"
+adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 40; hay "salta usando otra app"; foto 4-usando
+T=1300 mantener; nohay "se quita otra vez"
+else
+toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | tr '[],' '   '); adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
+toca 'Probar en 10'; adb shell input keyevent SLEEP; sleep 16; hay "botón de prueba"
+toca 'Recordar en 10'; sleep 2; nohay "aplazar lo aparta"
+adb logcat -d -s Avisos | tail -2
+N=$(ahora); evento 'Tras reiniciar' $((N+240000)) "$M"; sleep 12
+adb reboot; adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed)" = 1 ]; do sleep 3; done
+while [ $(ahora) -lt $((N+255000)) ]; do sleep 3; done
+hay "salta tras reiniciar sin abrir la app"; foto 5-reinicio
+adb shell input keyevent HOME
+if [ $mal = 1 ]; then adb shell content query --uri content://com.android.calendar/events --projection title:dtstart; adb shell dumpsys alarm | grep -B1 -A5 "$P" | head -30; adb shell appops get $P SYSTEM_ALERT_WINDOW; adb shell dumpsys notification | grep -A4 "NotificationRecord.*$P" | head; date +%s; fi
+adb logcat -d -s Avisos | tail -20
+fi
+adb logcat -d -s Avisos AndroidRuntime ActivityTaskManager:W | tail -40
+for f in $O/*.png; do convert $f -resize 25% -strip -colors 64 png8:/tmp/f.png; echo "FOTO $(basename $f) $(base64 -w0 /tmp/f.png)"; done
+echo "RESULTADO $mal"
+exit $mal
