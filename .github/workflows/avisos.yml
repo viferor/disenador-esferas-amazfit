@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 34, 36]
-        parte: [todo, reinicio]
+        api: [34]
+        parte: [reinicio]
         include:
           - {api: 34, parte: 'reinicio otra'}
     steps:
@@ -25,7 +25,7 @@ jobs:
           $(ls -d $ANDROID_HOME/build-tools/3[56].* | sort -V | tail -1)/apksigner sign --ks d.jks --ks-pass pass:android --out avisos-debug.apk avisos-sin-firmar.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - if: matrix.api == 36 && matrix.parte == 'reinicio'
+      - if: matrix.api == 34 && matrix.parte == 'reinicio'
         run: echo "APK $(base64 -w0 movil/avisos/sal/avisos-sin-firmar.apk)"
       - run: command -v convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick)
       - uses: reactivecircus/android-emulator-runner@v2

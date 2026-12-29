@@ -16,6 +16,7 @@ ini; foto 1-inicio
 adb shell pm grant $P android.permission.READ_CALENDAR
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell appops write-settings
 adb shell dumpsys deviceidle whitelist +$P >/dev/null
 adb shell cmd notification allow_dnd $P
 adb shell content insert --uri "'content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=p&account_type=LOCAL'" --bind account_name:s:p --bind account_type:s:LOCAL --bind name:s:p --bind calendar_displayName:s:p --bind calendar_access_level:i:700 --bind ownerAccount:s:p --bind visible:i:1 --bind sync_events:i:1 --bind calendar_timezone:s:UTC
