@@ -40,7 +40,7 @@ N=$(ahora)
 evento 'Cita médica' $((N+40000)) "$M
 
 Llevar el volante
-https://example.com/cita
+example.com/cita
 Planta 2"
 sleep 5; ini; adb shell locksettings set-pin 1234; adb shell input keyevent HOME; adb shell input keyevent SLEEP
 sleep 45; hay "salta bloqueado con PIN"; foto 3-nota

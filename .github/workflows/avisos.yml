@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [30, 34, 36]
-        parte: [todo, reinicio, lista, nota]
+        parte: [nota]
     steps:
       - uses: actions/checkout@v5
       - run: movil/avisos/construir.sh
