@@ -82,6 +82,18 @@ s.setOnCheckedChangeListener((x,o)->{Agenda.todos(this,o);refresca();});
 c.addView(s,Ui.ancho(this,0));
 c.addView(Ui.texto(this,"Apagado: solo los recordatorios que creas en el reloj. Los eventos de todo el día nunca suenan.",14,Ui.GRIS,false),Ui.ancho(this,6));
 v.addView(c,Ui.ancho(this,20));
+boolean tit=false;
+for(Aviso x:Agenda.activos(this))if(x.z){
+if(!tit)v.addView(Ui.texto(this,"Pospuestos",20,Ui.BLANCO,true),Ui.ancho(this,24));
+tit=true;
+LinearLayout f=Ui.carta(this);
+f.addView(Ui.texto(this,x.t,17,Ui.BLANCO,true));
+f.addView(Ui.texto(this,"Volverá a sonar: "+Ui.cuando(this,x.n),15,Ui.GRIS,false),Ui.ancho(this,2));
+Button b=Ui.boton(this,"Quitar",false);
+b.setOnClickListener(y->{Agenda.quita(this,x.k());refresca();});
+f.addView(b,Ui.ancho(this,10));
+v.addView(f,Ui.ancho(this,8));
+}
 v.addView(Ui.texto(this,"Próximos avisos",20,Ui.BLANCO,true),Ui.ancho(this,24));
 if(l.isEmpty())v.addView(Ui.texto(this,!Agenda.permiso(this)?"Primero da permiso para leer el calendario.":"No hay ninguno en los próximos 30 días. Si creaste uno en el reloj, abre allí Recordatorios con el móvil cerca y espera unos minutos a que se sincronice Google Calendar.",15,Ui.GRIS,false),Ui.ancho(this,8));
 Map<String,List<Aviso>> g=new LinkedHashMap<>();

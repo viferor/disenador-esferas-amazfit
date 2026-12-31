@@ -27,7 +27,7 @@ import org.json.JSONObject;
 class Agenda{
 static final String MARCA="Creado por Recordatorios del reloj";
 static boolean fallo;
-static final long MIN=60000,HORA=60*MIN,DIA=24*HORA,INSISTE=5*MIN,LUEGO=10*MIN;
+static final long MIN=60000,HORA=60*MIN,DIA=24*HORA,INSISTE=5*MIN,LUEGO=6*HORA;
 static SharedPreferences p(Context c){return c.getSharedPreferences("avisos",0);}
 static boolean permiso(Context c){return c.checkSelfPermission(Manifest.permission.READ_CALENDAR)==PackageManager.PERMISSION_GRANTED;}
 static boolean todos(Context c){return p(c).getBoolean("todos",false);}
@@ -62,9 +62,9 @@ p(c).edit().putString("hechos",n.toString()).commit();
 guarda(c,l);
 programa(c);
 }
-static synchronized void aplaza(Context c,String k){
+static synchronized void aplaza(Context c,String k,long m){
 List<Aviso> l=activos(c);
-for(Aviso x:l)if(x.k().equals(k)){x.z=true;x.v=0;x.n=System.currentTimeMillis()+LUEGO;}
+for(Aviso x:l)if(x.k().equals(k)){x.z=true;x.v=0;x.n=System.currentTimeMillis()+m*MIN;}
 guarda(c,l);
 programa(c);
 }

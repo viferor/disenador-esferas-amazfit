@@ -10,7 +10,7 @@ sue(){ adb shell dumpsys audio | grep -E "usage=USAGE_ALARM" | grep -c 'state:st
 ini(){ adb shell am start -W -n $P/.Inicio >/dev/null; sleep 4; }
 evento(){ adb shell "content insert --uri content://com.android.calendar/events --bind calendar_id:i:$CAL --bind title:s:'$1' --bind dtstart:l:$2 --bind dtend:l:$(($2+600000)) --bind eventTimezone:s:UTC --bind description:s:'$3'"; }
 ahora(){ echo $(($(adb shell date +%s)*1000)); }
-mantener(){ read W H < <(adb shell wm size | tail -1 | sed 's/.*: //;s/x/ /'); adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep 'Quitar aviso' | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tr '[],' '   '); set -- $B; X=$((($1+$3)/2)); Y=$((($2+$4)/2)); adb shell input swipe $X $Y $X $Y $T; sleep 2; }
+mantener(){ toca 'text="Parar"'; sleep 1; toca 'Quitar, sin'; sleep 2; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; set -- $(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep "$1" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | tr '[],' '   '); adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); }
 ve(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml; }
 adb install -r sal/avisos-debug.apk
@@ -35,6 +35,14 @@ toca 'Ver 5 fechas'; sleep 18; foto 3-abierto
 ve | grep -q 'Ocultar fechas' && echo "BIEN se despliega y sigue abierto" || { echo "MAL se despliega"; mal=1; }
 toca 'Ocultar fechas'; sleep 1
 ve | grep -q 'Ver 5 fechas' && echo "BIEN se pliega" || { echo "MAL se pliega"; mal=1; }
+elif [ "${1:-}" = posponer ]; then
+N=$(ahora); evento 'Tomar la pastilla' $((N+30000)) "$M"; adb shell input keyevent HOME; sleep 40; hay "salta"
+toca 'text="Parar"'; sleep 1; toca '30 minutos'; sleep 2; nohay "pospuesto 30 min"; adb logcat -d -s Avisos | tail -1
+N=$(ahora); evento 'Beber agua' $((N+30000)) "$M"; sleep 40; hay "salta otro"
+toca 'text="Parar"'; sleep 1; toca '5 minutos'; sleep 2; nohay "pospuesto 5 min"; adb logcat -d -s Avisos | tail -1
+sleep 280; nohay "no vuelve antes"; sleep 25; hay "vuelve a los 5 min"
+ve | grep -q 'text="Parar"' && echo "BIEN vuelve con Parar" || { echo "MAL vuelve con Parar"; mal=1; }
+mantener; nohay "se quita"
 elif [ "${1:-}" = nota ]; then
 N=$(ahora)
 evento 'Cita médica' $((N+40000)) "$M
@@ -50,7 +58,7 @@ toca 'Llevar el volante'; sleep 4; foto 4-pin
 adb shell input text 1234; adb shell input keyevent ENTER; sleep 12
 nohay "abre el enlace y no lo interrumpe"; arriba; foto 5-enlace
 sleep 300; hay "vuelve a los 5 min"
-T=1300 mantener; nohay "se quita"
+mantener; nohay "se quita"
 elif [ "${1:-}" != reinicio ]; then
 N=$(ahora)
 adb shell input keyevent HOME
@@ -67,16 +75,19 @@ sleep 25; hay "salta con pantalla apagada y No molestar"
 adb shell dumpsys power | grep -E 'mWakefulness='; echo "sonando: $(sue)"; foto 3-aviso
 adb shell input keyevent BACK; sleep 2; hay "sigue tras Atrás"
 adb shell wm dismiss-keyguard; adb shell input keyevent HOME; sleep 9; hay "vuelve tras Inicio"
-T=100 mantener; hay "un toque corto no lo quita"
+toca 'text="Parar"'; sleep 2; hay "al parar sigue la pantalla"; echo "sonando: $(sue)"; foto 4-opciones
+[ "$(ve | grep -cE 'text="(5 minutos|30 minutos|1 hora|6 horas|Quitar, sin posponer)"')" = 5 ] && echo "BIEN salen las opciones" || { echo "MAL opciones"; mal=1; }
 sleep 330; hay "sigue a los 5 min"; echo "sonando: $(sue)"
-T=1300 mantener; nohay "se quita al mantener"; echo "sonando: $(sue)"
+mantener; nohay "se quita al mantener"; echo "sonando: $(sue)"
 adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*$P"
 N=$(ahora); evento 'Usando el móvil' $((N+30000)) "$M"
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 40; hay "salta usando otra app"; foto 4-usando
-T=1300 mantener; nohay "se quita otra vez"
+mantener; nohay "se quita otra vez"
 else
 toca 'Probar en 10'; adb shell input keyevent SLEEP; sleep 16; hay "botón de prueba"
-toca 'Recordar en 10'; sleep 2; nohay "aplazar lo aparta"
+toca 'text="Parar"'; sleep 1; toca '6 horas'; sleep 2; nohay "posponer lo aparta"
+adb shell wm dismiss-keyguard; ini; foto 2-pospuesto
+ve | grep -q 'Pospuestos' && echo "BIEN sale en Pospuestos" || { echo "MAL Pospuestos"; mal=1; }
 adb logcat -d -s Avisos | tail -2
 N=$(ahora); evento 'Tras reiniciar' $((N+240000)) "$M"; sleep 12
 adb reboot; adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed)" = 1 ]; do sleep 3; done
