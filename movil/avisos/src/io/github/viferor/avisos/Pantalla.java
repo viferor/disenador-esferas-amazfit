@@ -27,7 +27,9 @@ static volatile boolean visible;
 private static Pantalla yo;
 private final Handler h=new Handler(Looper.getMainLooper());
 private TextView hora,titulo,detalle,nota,mas;
-private Mantener quitar;
+private LinearLayout pie;
+private boolean parado;
+private int vez;
 private String k,puesta;
 @Override protected void onCreate(Bundle b){
 super.onCreate(b);
@@ -52,13 +54,49 @@ mas=Ui.texto(this,"",16,Ui.GRIS,false);
 for(TextView t:new TextView[]{titulo,detalle,nota,mas}){t.setGravity(Gravity.CENTER);m.addView(t,Ui.ancho(this,12));}
 s.addView(m);
 v.addView(s,new LinearLayout.LayoutParams(-1,0,1));
-quitar=new Mantener(this,"Mantén pulsado para quitar",this::quita);
-v.addView(quitar,new LinearLayout.LayoutParams(-1,Ui.dp(this,88)));
-TextView l=Ui.boton(this,"Recordar en 10 minutos",false);
-l.setOnClickListener(x->{if(k!=null)Agenda.aplaza(this,k);sigue();});
-v.addView(l,Ui.ancho(this,16));
+pie=Ui.columna(this);
+v.addView(pie,Ui.ancho(this,12));
+botones();
 setContentView(v);
 pinta();
+}
+private void botones(){
+pie.removeAllViews();
+if(!parado){
+TextView b=Ui.boton(this,"Parar",true);
+b.setTextSize(24);
+b.setMinHeight(Ui.dp(this,88));
+b.setBackground(Ui.forma(this,Ui.ACENTO,44));
+b.setOnClickListener(x->{parado=true;Sonar.pausa(this);botones();});
+pie.addView(b,Ui.ancho(this,0));
+return;
+}
+TextView t=Ui.texto(this,"¿Posponer?",20,Color.WHITE,true);
+t.setGravity(Gravity.CENTER);
+pie.addView(t,Ui.ancho(this,0));
+String[] n={"5 minutos","30 minutos","1 hora","6 horas"};
+int[] m={5,30,60,360};
+for(int i=0;i<4;i+=2){
+LinearLayout f=new LinearLayout(this);
+for(int j=i;j<i+2;j++){
+int q=m[j];
+TextView b=Ui.boton(this,n[j],false);
+b.setOnClickListener(x->pospone(q));
+LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,Ui.dp(this,64),1);
+if(j>i)p.leftMargin=Ui.dp(this,12);
+f.addView(b,p);
+}
+pie.addView(f,Ui.ancho(this,12));
+}
+TextView b=Ui.boton(this,"Quitar, sin posponer",true);
+b.setMinHeight(Ui.dp(this,64));
+b.setOnClickListener(x->quita());
+pie.addView(b,Ui.ancho(this,12));
+}
+private void pospone(int m){
+if(k!=null)Agenda.aplaza(this,k,m);
+Toast.makeText(this,"Volverá a sonar: "+Ui.cuando(this,System.currentTimeMillis()+m*Agenda.MIN),Toast.LENGTH_LONG).show();
+sigue();
 }
 private void quita(){if(k!=null)Agenda.quita(this,k);sigue();}
 private void sigue(){
@@ -69,7 +107,9 @@ private void pinta(){
 List<Aviso> l=Agenda.visibles(this);
 if(l.isEmpty()){finishAndRemoveTask();return;}
 Aviso x=l.get(0);
+if(parado&&(!x.k().equals(k)||x.v!=vez)){parado=false;botones();}
 k=x.k();
+vez=x.v;
 hora.setText(Ui.hora(this,System.currentTimeMillis()));
 titulo.setText(x.t);
 long f=(x.c-System.currentTimeMillis()+30000)/60000;
