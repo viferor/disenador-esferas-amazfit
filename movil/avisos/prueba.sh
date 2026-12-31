@@ -76,7 +76,7 @@ adb shell dumpsys power | grep -E 'mWakefulness='; echo "sonando: $(sue)"; foto 
 adb shell input keyevent BACK; sleep 2; hay "sigue tras Atrás"
 adb shell wm dismiss-keyguard; adb shell input keyevent HOME; sleep 9; hay "vuelve tras Inicio"
 toca 'text="Parar"'; sleep 2; hay "al parar sigue la pantalla"; echo "sonando: $(sue)"; foto 4-opciones
-[ "$(ve | grep -cE 'text="(5 minutos|30 minutos|1 hora|6 horas|Quitar, sin posponer)"')" = 5 ] && echo "BIEN salen las opciones" || { echo "MAL opciones"; mal=1; }
+[ "$(ve | grep -oE 'text="(5 minutos|30 minutos|1 hora|6 horas|Quitar, sin posponer)"' | wc -l)" = 5 ] && echo "BIEN salen las opciones" || { echo "MAL opciones"; mal=1; }
 sleep 330; hay "sigue a los 5 min"; echo "sonando: $(sue)"
 mantener; nohay "se quita al mantener"; echo "sonando: $(sue)"
 adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*$P"
